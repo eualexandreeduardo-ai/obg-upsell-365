@@ -236,7 +236,7 @@
       <div class="steps">
         <div class="step">
           <span>1</span>
-          <p><b>Confira seu e-mail</b><small>O acesso chega por <em>[INFORMAR FORMA DE ENTREGA]</em>.</small></p>
+          <p><b>Confira seu e-mail</b><small>O acesso chega por e-mail, todo mês.</small></p>
         </div>
         <div class="step">
           <span>2</span>
@@ -266,13 +266,13 @@
           <li>Entra no seu calendário e no seu PDF</li>
         </ul>
 
-        <p class="price-old" style="margin-top:28px;">De R$ 49,90</p>
-        <p class="price-new">R$ 9,90</p>
+                <p class="price-new" style="margin-top:28px;">R$ 49,90</p>
         <span class="price-terms">Pagamento único · Acesso junto com o seu</span>
 
         <div style="margin-top:28px;">
-          <a href="#" class="btn" id="upsell-btn">Quero adicionar agora</a>
-          <span class="micro">Compra em um clique, sem voltar para a página de vendas.</span>
+          <a href="#" class="btn" id="upsell-btn">Quero adicionar no WhatsApp</a>
+          <span class="micro">Me chama no WhatsApp, eu tiro suas dúvidas e fechamos a sua compra.</span>
+          <a class="no-thanks" id="pay-direct" href="#" style="margin-top:10px;">Prefiro pagar direto</a>
         </div>
 
         <a class="no-thanks" href="#">Não, obrigado. Quero só o meu acesso.</a>
@@ -291,19 +291,23 @@
 
   <script>
     // ==== CONFIGURAÇÃO ====
-    // Link de checkout do upsell (1 clique). Preencha com o link real.
-    const UPSELL_URL = "[INSERIR LINK DO CHECKOUT DO UPSELL]";
+    const UPSELL_PAY_URL = "https://pay.kiwify.com.br/ifj3pTM";
+    const WHATSAPP = "5521965367765";
+    const UPSELL_MSG = "Oi! Comprei o 365 Dias de Conteúdo e quero adicionar o upsell de profissões extras por R$ 49,90. Pode me fazer as perguntas?";
 
     document.addEventListener("DOMContentLoaded", function () {
       var ano = document.getElementById("ano");
       if (ano) ano.textContent = new Date().getFullYear();
 
       var btn = document.getElementById("upsell-btn");
-      if (/^https?:\/\//.test(UPSELL_URL)) {
-        btn.setAttribute("href", UPSELL_URL);
-        btn.setAttribute("target", "_blank");
-        btn.setAttribute("rel", "noopener");
-      }
+      btn.setAttribute("href", "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(UPSELL_MSG));
+      btn.setAttribute("target", "_blank");
+      btn.setAttribute("rel", "noopener");
+
+      var pay = document.getElementById("pay-direct");
+      pay.setAttribute("href", UPSELL_PAY_URL);
+      pay.setAttribute("target", "_blank");
+      pay.setAttribute("rel", "noopener");
     });
   </script>
 </body>
