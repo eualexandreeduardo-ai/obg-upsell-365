@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Obrigado | 365 Dias de Conteúdo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23c6ff00%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2241%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2222%22%20fill%3D%22%230b0b0b%22%3E365%3C%2Ftext%3E%3C%2Fsvg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #050505;
+      --graphite: #141414;
+      --line: rgba(255,255,255,.12);
+      --white: #ffffff;
+      --text: #e8e8e8;
+      --muted: #bdbdbd;
+      --lime: #c6ff00;
+      --ink: #0b0b0b;
+      --radius-lg: 30px;
+      --radius-md: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; border-radius: 10px; }
+
+    .wrap { width: min(100% - 40px, 560px); margin-inline: auto; }
+    section { padding: 64px 0; }
+
+    h1, h2 { letter-spacing: -0.03em; line-height: 1.05; font-weight: 900; }
+    h1 { font-size: clamp(2.3rem, 9.5vw, 3.6rem); }
+    h2 { font-size: clamp(1.9rem, 7.5vw, 2.6rem); }
+
+    .sub { color: var(--text); font-size: 1.1rem; margin-top: 16px; font-weight: 600; }
+
+    /* Marca */
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 30px;
+    }
+    .brand svg { width: 42px; height: 42px; flex: 0 0 auto; }
+    .brand strong { font-size: 1rem; font-weight: 900; letter-spacing: -.01em; text-align: left; line-height: 1.1; }
+    .brand strong span { color: var(--lime); display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
+
+    .kicker {
+      display: inline-block;
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--lime);
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .lime-text { color: var(--lime); }
+
+    /* Passos pós-compra */
+    .steps { margin-top: 30px; display: grid; gap: 12px; text-align: left; }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--graphite);
+      border: 1px solid var(--line);
+    }
+    .step span {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+    .step b { display: block; font-size: 1.05rem; }
+    .step small { color: var(--muted); font-size: .92rem; font-weight: 600; }
+
+    .help {
+      display: inline-block;
+      margin-top: 28px;
+      font-weight: 800;
+      color: var(--lime);
+      text-decoration: none;
+      border-bottom: 2px solid rgba(198,255,0,.4);
+      padding-bottom: 2px;
+    }
+
+    /* Aba branca do upsell */
+    .tab {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 46px 24px 40px;
+    }
+    .tab .kicker { background: var(--ink); color: var(--lime); }
+    .tab h2 { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+    .tab .sub { color: #303030; font-weight: 700; }
+
+    .bullets { list-style: none; margin: 26px 0 0; display: grid; gap: 10px; text-align: left; }
+    .bullets li {
+      padding: 14px 16px 14px 46px;
+      border-radius: 16px;
+      background: #f2f2f2;
+      font-weight: 700;
+      font-size: .98rem;
+      position: relative;
+      color: var(--ink);
+    }
+    .bullets li::before {
+      content: "✓";
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+      font-size: .8rem;
+      font-weight: 900;
+    }
+
+    .price-old { color: #6b6b6b; text-decoration: line-through; font-size: 1.05rem; font-weight: 700; margin-top: 26px; }
+    .price-new {
+      font-size: clamp(3.6rem, 15vw, 4.8rem);
+      font-weight: 900;
+      letter-spacing: -.05em;
+      line-height: 1;
+      color: var(--ink);
+      background: linear-gradient(transparent 62%, var(--lime) 62%);
+      display: inline-block;
+      padding: 0 8px;
+    }
+    .price-terms { display: block; margin-top: 14px; font-weight: 900; color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 420px;
+      margin-inline: auto;
+      padding: 20px 24px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--lime);
+      font-weight: 900;
+      font-size: 1.05rem;
+      text-decoration: none;
+      box-shadow: 0 14px 30px -14px rgba(0,0,0,.6);
+      transition: transform .25s ease, background .25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); background: #1a1a1a; }
+
+    .no-thanks {
+      display: inline-block;
+      margin-top: 22px;
+      color: #4a4a4a;
+      font-weight: 700;
+      font-size: .92rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .micro { display: block; margin-top: 14px; color: #303030; font-weight: 700; font-size: .9rem; }
+
+    footer {
+      padding: 30px 0 48px;
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.8;
+      border-top: 1px solid var(--line);
+    }
+    footer a { color: var(--lime); }
+    footer strong { color: #fff; }
+
+    @media (min-width: 720px) {
+      .wrap { width: min(100% - 48px, 760px); }
+      section { padding: 88px 0; }
+      .tab { padding: 60px 52px 52px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="13" fill="#c6ff00"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="17" fill="#0b0b0b">365</text>
+    </svg>
+    <strong>365 Dias<span>de Conteúdo</span></strong>
+  </header>
+
+  <!-- CONFIRMAÇÃO -->
+  <section style="padding-bottom:0;">
+    <div class="wrap">
+      <span class="kicker">Compra concluída</span>
+      <h1>Obrigado. <span class="lime-text">Agora é com você.</span></h1>
+      <p class="sub">Seu acesso ao 365 Dias de Conteúdo está sendo liberado. Siga os passos abaixo para começar hoje.</p>
+
+      <div class="steps">
+        <div class="step">
+          <span>1</span>
+          <p><b>Confira seu e-mail</b><small>O acesso chega por <em>[INFORMAR FORMA DE ENTREGA]</em>.</small></p>
+        </div>
+        <div class="step">
+          <span>2</span>
+          <p><b>Abra o roteiro do mês</b><small>Escolha o primeiro roteiro da sua profissão.</small></p>
+        </div>
+        <div class="step">
+          <span>3</span>
+          <p><b>Grave e publique</b><small>Use o calendário para não perder o ritmo.</small></p>
+        </div>
+      </div>
+
+      <a class="help" href="https://wa.me/5521965367765?text=Oi!%20Comprei%20o%20365%20Dias%20de%20Conte%C3%BAdo%20e%20preciso%20de%20ajuda%20com%20o%20acesso." target="_blank" rel="noopener">Não recebi meu acesso? Fale comigo no WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- UPSELL -->
+  <section style="padding-top:20px;">
+    <div class="wrap">
+      <div class="tab">
+        <span class="kicker">Antes de sair</span>
+        <h2>Quer mais <span style="background:var(--ink);color:var(--lime);padding:0 8px;border-radius:12px;">profissões</span> no seu plano?</h2>
+        <p class="sub">Leve também a sua área extra e publique com o mesmo método, sem começar do zero.</p>
+
+        <ul class="bullets">
+          <li>Roteiros completos para a profissão extra</li>
+          <li>Mesmo formato: gancho, fala, direção, CTA e legenda</li>
+          <li>Entra no seu calendário e no seu PDF</li>
+        </ul>
+
+        <p class="price-old" style="margin-top:28px;">De R$ 49,90</p>
+        <p class="price-new">R$ 9,90</p>
+        <span class="price-terms">Pagamento único · Acesso junto com o seu</span>
+
+        <div style="margin-top:28px;">
+          <a href="#" class="btn" id="upsell-btn">Quero adicionar agora</a>
+          <span class="micro">Compra em um clique, sem voltar para a página de vendas.</span>
+        </div>
+
+        <a class="no-thanks" href="#">Não, obrigado. Quero só o meu acesso.</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Responsável:</strong> Alexandre Silva</p>
+      <p>CNPJ 51.750.786/0001-03</p>
+      <p><a href="mailto:eualexandreeduardo@gmail.com">eualexandreeduardo@gmail.com</a></p>
+      <p style="margin-top:10px;">© <span id="ano">2026</span> Alexandre Silva</p>
+    </div>
+  </footer>
+
+  <script>
+    // ==== CONFIGURAÇÃO ====
+    // Link de checkout do upsell (1 clique). Preencha com o link real.
+    const UPSELL_URL = "[INSERIR LINK DO CHECKOUT DO UPSELL]";
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var ano = document.getElementById("ano");
+      if (ano) ano.textContent = new Date().getFullYear();
+
+      var btn = document.getElementById("upsell-btn");
+      if (/^https?:\/\//.test(UPSELL_URL)) {
+        btn.setAttribute("href", UPSELL_URL);
+        btn.setAttribute("target", "_blank");
+        btn.setAttribute("rel", "noopener");
+      }
+    });
+  </script>
+</body>
+</html>
